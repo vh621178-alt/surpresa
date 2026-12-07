@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma surpresa para você ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #10060d;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    width: 90%;
+    max-width: 650px;
+    min-height: 430px;
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid #ff2e88;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #1c0715, #090409);
+    box-shadow: 0 0 30px #ff2e8830;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #ff4d9d;
+    font-size: 2.4rem;
+    margin-bottom: 25px;
+}
+
+p {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+button {
+    background: #ff2e88;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff2e8860;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ff69ae;
+}
+
+.heart {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.2); }
+}
+
+.fade {
+    animation: fade 0.7s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* BOLO */
+
+.cake {
+    position: relative;
+    width: 220px;
+    height: 130px;
+    margin: 60px auto 30px;
+}
+
+.cake-base {
+    position: absolute;
+    bottom: 0;
+    width: 220px;
+    height: 100px;
+    background: #ff8fc3;
+    border-radius: 15px 15px 25px 25px;
+    box-shadow: inset 0 -15px #d94c89;
+}
+
+.cake-top {
+    position: absolute;
+    top: 15px;
+    width: 220px;
+    height: 40px;
+    background: #ffd6e8;
+    border-radius: 50%;
+}
+
+.candle {
+    position: absolute;
+    width: 12px;
+    height: 50px;
+    background: repeating-linear-gradient(
+        45deg, white, white 8px, #ff4d88 8px, #ff4d88 16px
+    );
+    bottom: 80px;
+    border-radius: 5px;
+    z-index: 2;
+}
+
+.candle:nth-child(2) { left: 45px; }
+.candle:nth-child(3) { left: 85px; }
+.candle:nth-child(4) { left: 125px; }
+.candle:nth-child(5) { left: 165px; }
+
+.flame {
+    position: absolute;
+    width: 15px;
+    height: 23px;
+    background: #ffcf50;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    top: -25px;
+    left: -2px;
+    box-shadow: 0 0 20px orange;
+    animation: flame 0.5s infinite alternate;
+}
+
+@keyframes flame {
+    to { transform: rotate(-35deg) scale(0.8); }
+}
+
+/* CONFETES */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    z-index: 5;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+.final-title {
+    font-size: 3rem;
+    text-shadow: 0 0 20px #ff2e88;
+}
+
+@media (max-width: 480px) {
+    .card {
+        min-height: 500px;
+        padding: 30px 18px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    p {
+        font-size: 1.05rem;
+    }
+
+    .final-title {
+        font-size: 2.2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+    <div id="content" class="fade">
+
+        <div class="heart">💝</div>
+
+        <h1>Uma surpresa para você!</h1>
+
+        <p>
+            Hoje é um dia muito especial...
+            e eu preparei uma coisinha para você.
+            ❤️
+        </p>
+
+        <button onclick="next()">Clique para começar ✨</button>
+
+    </div>
+
+</div>
+
+<script>
+
+const messages = [
+
+{
+    title: "Antes de tudo... 💖",
+    text: "Quero que você saiba que sua existência torna o mundo um lugar mais bonito. E hoje é o seu dia!"
+},
+
+{
+    title: "Você é especial 🌷",
+    text: "Seu jeito, seu sorriso e sua essência são coisas que fazem você ser uma pessoa única."
+},
+
+{
+    title: "Obrigada por tudo ❤️",
+    text: "Obrigada por cada conversa, cada risada, cada momento e por ser essa pessoa tão especial."
+},
+
+{
+    title: "Você merece o mundo ✨",
+    text: "Que nunca faltem motivos para sorrir, pessoas que te amem e sonhos lindos para realizar."
+},
+
+{
+    title: "Um desejo para você 🎁",
+    text: "Que sua vida seja cheia de felicidade, amor, saúde, conquistas e momentos inesquecíveis."
+},
+
+{
+    title: "E agora... 🎂",
+    text: "Chegou a hora da surpresa final! Prepare seu coração..."
+}
+
+];
+
+let index = 0;
+
+function next() {
+
+    const content = document.getElementById("content");
+
+    if (index < messages.length) {
+
+        content.classList.remove("fade");
+
+        void content.offsetWidth;
+
+        content.classList.add("fade");
+
+        content.innerHTML = `
+            <div class="heart">💗</div>
+
+            <h1>${messages[index].title}</h1>
+
+            <p>${messages[index].text}</p>
+
+            <button onclick="next()">
+                ${index === messages.length - 1
+                ? "Revelar surpresa 🎁"
+                : "Próximo ❤️"}
+            </button>
+        `;
+
+        index++;
+
+    } else {
+
+        showFinal();
+
+    }
+}
+
+function showFinal() {
+
+    document.getElementById("card").style.maxWidth = "750px";
+
+    document.getElementById("content").innerHTML = `
+
+        <div class="fade">
+
+            <h1 class="final-title">
+                FELIZ ANIVERSÁRIO! 🎉
+            </h1>
+
+            <p>
+                Hoje o dia é todinho seu!
+                Que Deus abençoe cada passo seu,
+                realize seus sonhos e encha sua vida
+                de amor e felicidade.
+            </p>
+
+            <div class="cake">
+
+                <div class="cake-base"></div>
+                <div class="cake-top"></div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+            </div>
+
+            <div class="heart">💖</div>
+
+            <p>
+                Nunca se esqueça do quanto você é
+                especial e merece ser feliz!
+                <br>
+                <strong>Com muito carinho ❤️</strong>
+            </p>
+
+        </div>
+
+    `;
+
+    confetti();
+
+}
+
+function confetti() {
+
+    const colors = [
+        "#ff2e88",
+        "#ffd700",
+        "#ff69b4",
+        "#ffffff",
+        "#a855f7"
+    ];
+
+    for (let i = 0; i < 120; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 4) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 3 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 8000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
